@@ -1,6 +1,6 @@
 <!-- At a glance strip on case studies + honesty labels (Poppy 30 Nov) -->
 <style>
-.pd-glance{box-sizing:border-box;width:100%;margin:0 auto;padding:0 var(--pd-gl-pad,40px) calc(56px*var(--k,1))}
+.pd-glance{box-sizing:border-box;width:100%;padding:calc(64px*var(--k,1)) var(--gut,40px) 0}
 .pd-glance-in{display:flex;flex-direction:column;gap:20px}
 .pd-glance-lbl{font:700 11px/1.45 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
 .pd-glance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -28,7 +28,7 @@ var slug=location.pathname.replace(/^\/+|\/+$/g,"");var d=G[slug];
 if(d&&!document.querySelector(".pd-glance")){
 var lbl=[].slice.call(document.querySelectorAll(".pd-site p")).filter(function(p){return /^\s*01 · in brief\s*$/i.test(p.textContent)})[0];
 var sec=lbl&&lbl.closest("section");
-if(sec){var pad=getComputedStyle(sec).paddingLeft;var el=document.createElement("section");el.className="pd-glance";el.setAttribute("aria-label","At a glance");el.style.setProperty("--pd-gl-pad",pad);el.style.maxWidth=getComputedStyle(sec).maxWidth;
+if(sec){var el=document.createElement("section");el.className="pd-glance";el.setAttribute("aria-label","At a glance");
 el.innerHTML='<div class="pd-glance-in"><p class="pd-glance-lbl">At a glance</p><div class="pd-glance-grid">'+d.map(function(r){return '<div class="pd-glance-t"><p class="pd-glance-k">'+esc(r[0])+'</p><p class="pd-glance-v">'+esc(r[1])+'</p></div>'}).join("")+'</div></div>';
 sec.parentNode.insertBefore(el,sec);}}
 if(slug==="dew"&&!document.querySelector(".pd-hyp")){var ex=document.querySelector('section[aria-label="Experiments"] h2');if(ex){var w=document.createElement("div");w.style.cssText="display:flex;flex-direction:column;gap:12px;align-self:stretch";w.innerHTML='<span class="pd-hyp">Hypotheses · not run</span><p class="pd-hyp-note">None of these tests has been run. Each one is a hypothesis with a metric and a decision rule, ready for a team to build and test.</p>';ex.insertAdjacentElement("afterend",w);}}
