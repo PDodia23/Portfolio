@@ -74,8 +74,8 @@
 .pd-site .ax-stat p.d{font:300 16px/1.5 var(--sans);color:var(--muted);margin:0}
 .pd-site .ax-stat p.src{font:700 11px/1.45 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin:0}
 /* tools + issues */
-.pd-site .ax-ico{width:42px;height:42px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--text);display:grid;place-items:center;color:var(--accent)}
-.pd-site .ax-ico svg{width:20px;height:20px}
+.pd-site .ax-ico{width:52px;height:52px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--text);display:grid;place-items:center;color:var(--accent)}
+.pd-site .ax-ico svg{width:28px!important;height:28px!important;stroke-width:1.6;flex:none}
 .pd-site .ax-tag{align-self:flex-start;background:var(--chip);color:var(--text);border-radius:999px;padding:6px 12px;font:400 12px/1.2 var(--sans)}
 /* cta */
 .pd-site .ax-cta{display:flex;flex-direction:column;gap:24px;align-items:flex-start;padding:calc(96px*var(--k)) var(--gut) calc(64px*var(--k))}
@@ -103,6 +103,7 @@
 .pd-site .ax-form{width:min(230px,100%)}
 .pd-site .ax-chip{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:767px){.pd-site .ax-ill{min-height:160px;height:auto;padding:16px}.pd-site .ax-sw{width:min(96px,42%)}}
+@media (max-width:1000px){.pd-site .ax-ring{margin-inline:auto}}
 .pd-site .ax-pass{display:inline-block;background:#F29CC0;color:#000;border-radius:999px;padding:3px 9px;margin-right:8px;font:500 10px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
 </style>
 <div class="ax">
@@ -147,7 +148,7 @@
     <h2 class="ax-h" id="ax-check">Tested, not <em>assumed</em>.</h2>
     <p class="ax-lede">Automated checkers only catch part of the picture, so a high score is my starting point, not the finish line.</p>
     <ul class="ax-grid ax-grid--4">
-      <li class="ax-card"><span class="ax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span><div class="ax-txt"><h3>Google Lighthouse</h3><p class="d">Run on the live pages after every change.</p></div></li>
+      <li class="ax-card"><span class="ax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.5 10h7l1.8 11H6.7z"/><path d="M5 21h14M9.2 14.5h5.6"/><path d="M8.5 10V8a3.5 3.5 0 0 1 7 0v2"/><path d="M12 2v1.5M3 6l2.5 1.2M21 6l-2.5 1.2"/></svg></span><div class="ax-txt"><h3>Google Lighthouse</h3><p class="d">Run on the live pages after every change.</p></div></li>
       <li class="ax-card"><span class="ax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M8.5 11l2 2 3.5-4"/></svg></span><div class="ax-txt"><h3>axe checker</h3><p class="d">Run on every page, in light and dark themes.</p></div></li>
       <li class="ax-card"><span class="ax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h1M11 11h1M15 11h1M8 14.5h8"/></svg></span><div class="ax-txt"><h3>Keyboard only</h3><p class="d">Every page, start to finish, without a mouse.</p></div></li>
       <li class="ax-card"><span class="ax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><div class="ax-txt"><h3>VoiceOver on Mac</h3><p class="d">Listening to what a screen reader really says.</p></div></li>
