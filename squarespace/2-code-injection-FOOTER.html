@@ -145,3 +145,5 @@ if(toc.length){
  addEventListener('resize',upd);upd();
 }
 })();</script>
+<script>/* footer: link to the accessibility statement on every page */
+(function(){document.querySelectorAll('.pd-footer__bottom').forEach(function(b){if(b.querySelector('.pd-a11y-link'))return;var a=document.createElement('a');a.className='pd-a11y-link';a.href='/accessibility';a.textContent='Accessibility statement';a.style.color='inherit';b.appendChild(a);});})();</script>
