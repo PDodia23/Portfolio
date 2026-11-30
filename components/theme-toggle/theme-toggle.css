@@ -1,0 +1,32 @@
+/* Theme toggle · from dodia.co.uk (same colour tokens as the live site)
+   Dark is the default theme; light is set with [data-theme="light"] on <html>. */
+:root{
+  --bg:#000; --text:#fff; --muted:#b3b3b3; --raised:#1c1c1e; --focus:#d9c4e8;
+}
+:root[data-theme="light"]{
+  --bg:#fff; --text:#000; --muted:#4a4a4a; --raised:#f3eef8; --focus:#000;
+}
+body{background:var(--bg);color:var(--text)}
+
+.pd-theme{
+  position:fixed; right:40px; bottom:40px; z-index:50;
+  width:48px; height:48px;               /* WCAG 2.2 target size: well above 24×24 */
+  border-radius:50%; border:0; padding:0;
+  display:grid; place-items:center;
+  background:var(--raised); color:var(--text);
+  cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+.pd-theme svg{width:22px; height:22px}
+.pd-theme .sun{display:none}
+:root[data-theme="light"] .pd-theme .sun{display:block}
+:root[data-theme="light"] .pd-theme .moon{display:none}
+
+/* Visible focus for keyboard users only (WCAG 2.4.7, 2.4.11) */
+.pd-theme:focus-visible{outline:2px solid var(--focus); outline-offset:3px}
+
+@media (max-width:767px){ .pd-theme{right:16px; bottom:16px} }
+
+/* No animated theme change for people who ask for less motion */
+@media (prefers-reduced-motion:no-preference){
+  body{transition:background-color .25s ease,color .25s ease}
+}
