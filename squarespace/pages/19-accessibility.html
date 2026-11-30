@@ -81,50 +81,63 @@
 .pd-site .ax-cta{display:flex;flex-direction:column;gap:24px;align-items:flex-start;padding:calc(96px*var(--k)) var(--gut) calc(64px*var(--k))}
 .pd-site .ax-cta h2{font:300 clamp(27px,2.14vw,34px)/1.1 var(--sans);letter-spacing:-.03em;color:var(--text);margin:0;max-width:760px}
 @media (max-width:767px){.pd-site .ax-ill{height:160px}.pd-site .ax-sw{width:96px;height:86px}}
+.pd-site .ax-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:calc(48px*var(--k)) calc(80px*var(--k));padding:calc(128px*var(--k)) var(--gut) calc(64px*var(--k))}
+.pd-site .ax-hero__txt{flex:1 1 560px;display:flex;flex-direction:column;gap:24px;max-width:860px}
+.pd-site .ax h1.ax-h1{font:300 clamp(44px,6.04vw,96px)/1 var(--sans);letter-spacing:-.05em;color:var(--text);margin:0}
+.pd-site .ax p.ax-lede--big{font:300 clamp(17px,1.38vw,22px)/1.4 var(--sans);letter-spacing:-.02em}
+.pd-site .ax-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.pd-site .ax-chips li{background:var(--chip);color:var(--text);border-radius:999px;padding:8px 14px;font:400 13px/1.2 var(--sans)}
+.pd-site .ax-ring{position:relative;flex:0 0 auto;width:clamp(220px,24vw,340px);aspect-ratio:1}
+.pd-site .ax-ring svg{width:100%;height:100%}
+.pd-site .ax-ring__in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.pd-site .ax-ring__in b{font:300 clamp(64px,7vw,104px)/1 var(--sans);letter-spacing:-.06em;color:var(--text)}
+.pd-site .ax-ring__in span{font:400 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.pd-site .ax-ring__arc{animation:axRing 1.6s cubic-bezier(.22,1,.36,1) both}@keyframes axRing{from{stroke-dashoffset:553}to{stroke-dashoffset:0}}}
+.pd-site .ax-bento{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+@media (min-width:1280px){.pd-site .ax-bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.pd-site .ax-ill{flex-wrap:wrap;align-content:center;height:auto;min-height:180px}
+.pd-site .ax-col{max-width:100%;min-width:0}
+.pd-site .ax-path{width:min(200px,100%)}
+.pd-site .ax-out{width:min(200px,100%)}
+.pd-site .ax-form{width:min(230px,100%)}
+.pd-site .ax-chip{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:767px){.pd-site .ax-ill{min-height:160px;height:auto;padding:16px}.pd-site .ax-sw{width:min(96px,42%)}}
+.pd-site .ax-pass{display:inline-block;background:#F29CC0;color:#000;border-radius:999px;padding:3px 9px;margin-right:8px;font:500 10px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
 </style>
 <div class="ax">
 
-<section class="sec hiw" aria-label="Accessibility">
-  <p class="pd-eyebrow hiw__eyebrow">Accessibility</p>
-  <h1 class="hiw__h">Built for <span class="hiw__sel"><em>everyone</em><span class="hiw__h1" aria-hidden="true"></span><span class="hiw__h2" aria-hidden="true"></span><span class="hiw__size" aria-hidden="true">AA · 2.2</span><span class="hiw__cur" aria-hidden="true"><svg viewBox="0 0 22 24" width="16" height="18"><path d="M2 2l17 9-8 2-3 8z" fill="currentColor" stroke="var(--bg)" stroke-width="1.5"/></svg><span>Pooja</span></span></span>, <br>not just the average. <span class="hiw__sticker" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Checked with VoiceOver</span></h1>
-  <p class="hiw__lede">I designed this site in Figma and built it in Squarespace, aiming for WCAG 2.2 level AA. Here is what every page gets, how I check it and what still needs work.</p>
-  <div class="hiw__pin" aria-hidden="true"><span class="hiw__avatar">P</span><div class="hiw__bubble"><p><b>Pooja</b> <span>in accessibility check</span></p><p class="hiw__say">Can you reach it with <em>Tab?</em></p></div></div>
+<section class="sec ax-hero" aria-labelledby="ax-h1">
+  <div class="ax-hero__txt">
+    <p class="ax-lbl">Accessibility</p>
+    <h1 class="ax-h1" id="ax-h1">Built to work for <em>everyone</em>.</h1>
+    <p class="ax-lede ax-lede--big">I designed this site in Figma and built it in Squarespace, aiming for WCAG 2.2 level AA. Here is what every page gets, how I check it and what still needs work.</p>
+    <ul class="ax-chips" aria-label="Summary"><li>WCAG 2.2 AA</li><li>axe issues 7 → 0</li><li>Light and dark checked</li></ul>
+  </div>
+  <div class="ax-ring" role="img" aria-label="Lighthouse accessibility score: 100">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--raised)" stroke-width="10"/><circle class="ax-ring__arc" cx="100" cy="100" r="88" fill="none" stroke="#F29CC0" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg>
+    <div class="ax-ring__in" aria-hidden="true"><b>100</b><span>Lighthouse<br>accessibility</span></div>
+  </div>
 </section>
-
-<ul class="ax-ribbon" aria-label="What I check for">
-  <li>Keyboard</li><li class="i">Screen readers</li><li>Colour contrast</li><li>Focus states</li><li class="i">Reduced motion</li><li>Alt text</li><li>Plain language</li><li class="i">Clear headings</li>
-</ul>
 
 <section class="sec" aria-labelledby="ax-built"><div class="ax-sec">
   <div class="ax-side"><p class="ax-lbl">What’s built in</p></div>
   <div class="ax-main">
     <h2 class="ax-h" id="ax-built">Six things every page <em>gets</em>.</h2>
-    <ul class="ax-grid">
+    <ul class="ax-grid ax-bento">
       <li class="ax-card"><div class="ax-ill" aria-hidden="true"><div class="ax-col"><div class="ax-row"><span class="ax-key">Tab</span><span class="ax-key">⇧ Tab</span><span class="ax-key">Enter</span></div><span class="ax-focus" style="margin-top:8px">Get in touch</span></div></div>
-        <div class="ax-txt"><p class="n">01</p><h3>Works with a keyboard</h3><p class="d">Every link, button and field, plus a skip link and a clear focus outline.</p></div></li>
+        <div class="ax-txt"><p class="n"><span class="ax-pass">Pass</span> 01</p><h3>Works with a keyboard</h3><p class="d">Every link, button and field, plus a skip link and a clear focus outline.</p></div></li>
       <li class="ax-card"><div class="ax-ill" aria-hidden="true"><div class="ax-sw ax-sw--d"><b>Aa</b><span>muted 10:1</span></div><div class="ax-sw ax-sw--l"><b>Aa</b><span>muted 8.9:1</span></div></div>
-        <div class="ax-txt"><p class="n">02</p><h3>Light and dark themes</h3><p class="d">Both checked for contrast, well above the 4.5:1 minimum, and remembered.</p></div></li>
+        <div class="ax-txt"><p class="n"><span class="ax-pass">Pass</span> 02</p><h3>Light and dark themes</h3><p class="d">Both checked for contrast, well above the 4.5:1 minimum, and remembered.</p></div></li>
       <li class="ax-card"><div class="ax-ill" aria-hidden="true"><div class="ax-col"><span class="ax-tog">Reduce motion <i></i></span><div class="ax-path"><span class="g"></span><span class="g2"></span><span class="s"></span></div></div></div>
-        <div class="ax-txt"><p class="n">03</p><h3>Less motion</h3><p class="d">Animation is reduced whenever your device asks for reduced motion.</p></div></li>
+        <div class="ax-txt"><p class="n"><span class="ax-pass">Pass</span> 03</p><h3>Less motion</h3><p class="d">Animation is reduced whenever your device asks for reduced motion.</p></div></li>
       <li class="ax-card"><div class="ax-ill" aria-hidden="true"><div class="ax-img"><svg viewBox="0 0 120 56" preserveAspectRatio="none"><path d="M0 56 L34 18 L58 40 L78 24 L120 56Z" fill="var(--bg)" opacity=".55"/></svg></div><div class="ax-col" style="align-items:flex-start"><span class="ax-chip">alt="Case study"</span><span class="ax-chip ax-chip--soft">decorative · hidden</span></div></div>
-        <div class="ax-txt"><p class="n">04</p><h3>Alt text</h3><p class="d">Real images are described. Decorative ones are hidden from screen readers.</p></div></li>
+        <div class="ax-txt"><p class="n"><span class="ax-pass">Pass</span> 04</p><h3>Alt text</h3><p class="d">Real images are described. Decorative ones are hidden from screen readers.</p></div></li>
       <li class="ax-card"><div class="ax-ill" aria-hidden="true"><div class="ax-out"><div><b>H1</b>Page title</div><div class="l2"><b>H2</b>Section</div><div class="l3"><b>H3</b>Card</div><div class="l2"><b>H2</b>Section</div></div></div>
-        <div class="ax-txt"><p class="n">05</p><h3>Clear structure</h3><p class="d">One main heading per page, headings in order and labelled page regions.</p></div></li>
+        <div class="ax-txt"><p class="n"><span class="ax-pass">Pass</span> 05</p><h3>Clear structure</h3><p class="d">One main heading per page, headings in order and labelled page regions.</p></div></li>
       <li class="ax-card"><div class="ax-ill" aria-hidden="true"><div class="ax-form"><label>Email address</label><div class="ax-field">pooja@</div><div class="ax-msg"><i>!</i>Add the part after the @ to finish your email</div></div></div>
-        <div class="ax-txt"><p class="n">06</p><h3>Helpful forms</h3><p class="d">Visible labels, and errors explained in words, not only in colour.</p></div></li>
+        <div class="ax-txt"><p class="n"><span class="ax-pass">Pass</span> 06</p><h3>Helpful forms</h3><p class="d">Visible labels, and errors explained in words, not only in colour.</p></div></li>
     </ul>
-  </div>
-</div></section>
-
-<section class="sec" aria-labelledby="ax-num"><div class="ax-sec" style="padding-top:0">
-  <div class="ax-side"><p class="ax-lbl">In numbers</p></div>
-  <div class="ax-main">
-    <h2 class="ax-h" id="ax-num">The scores, <em>not</em> just the promise.</h2>
-    <div class="ax-grid">
-      <div class="ax-stat"><p class="big">100</p><p class="d">accessibility score on my live home, Work and case studies</p><p class="src">Google Lighthouse</p></div>
-      <div class="ax-stat"><p class="big">7 <em>→</em> 0</p><p class="d">issues found in my audit, then fixed in light and dark themes</p><p class="src">axe checker</p></div>
-      <div class="ax-stat"><p class="big">AA</p><p class="d">the WCAG 2.2 level I design and test every single page to</p><p class="src">Every page</p></div>
-    </div>
   </div>
 </div></section>
 
@@ -132,7 +145,7 @@
   <div class="ax-side"><p class="ax-lbl">How I check it</p></div>
   <div class="ax-main">
     <h2 class="ax-h" id="ax-check">Tested, not <em>assumed</em>.</h2>
-    <p class="ax-lede">Automated checkers only catch part of the picture, so a score of 100 is my starting point, not the finish line.</p>
+    <p class="ax-lede">Automated checkers only catch part of the picture, so a high score is my starting point, not the finish line.</p>
     <ul class="ax-grid ax-grid--4">
       <li class="ax-card"><span class="ax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span><div class="ax-txt"><h3>Google Lighthouse</h3><p class="d">Run on the live pages after every change.</p></div></li>
       <li class="ax-card"><span class="ax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M8.5 11l2 2 3.5-4"/></svg></span><div class="ax-txt"><h3>axe checker</h3><p class="d">Run on every page, in light and dark themes.</p></div></li>
@@ -159,7 +172,7 @@
   <p class="ax-lbl">Tell me</p>
   <h2 id="ax-tell">Something not working for you? <em>Let me know.</em></h2>
   <p class="ax-lede">I’ll reply within two working days and fix what I can.</p>
-  <div class="pd-btns" style="margin:0"><a class="pill pill--primary" href="/contact">Get in touch</a><a class="pill" href="mailto:PDodia23@hotmail.com">Email me ↗</a><button class="pill pill--soft pd-copy" type="button" data-copy="PDodia23@hotmail.com">Copy address</button></div>
+  <div class="pd-btns" style="margin:0"><a class="pill pill--primary" href="/contact">Get in touch</a><a class="pill" href="mailto:PDodia23@hotmail.com">Email me ↗</a><button class="pill pd-copy" type="button" data-copy="PDodia23@hotmail.com">Copy address</button></div>
   <span class="ax-tag">Last checked: November 2026</span>
 </div></section>
 </div>
