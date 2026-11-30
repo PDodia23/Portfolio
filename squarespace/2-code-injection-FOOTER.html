@@ -102,7 +102,10 @@ if(hv&&hsrc){hv.muted=true;var hstart=function(){if(!hv.src)hv.src=hsrc;hv.play(
 var hero=d.querySelector('.pd-hero'),v=hero&&hero.querySelector('video'),sb=d.querySelector('.pd-sound');
 var src=window.PD_HERO_VIDEO||'';
 if(v&&src){
- v.src=src;v.play().then(function(){hero.classList.add('is-playing');if(sb)sb.hidden=false;}).catch(function(){});
+ var go=function(){v.src=src;v.play().then(function(){hero.classList.add('is-playing');if(sb)sb.hidden=false;}).catch(function(){});};
+ var later=function(){'requestIdleCallback' in window?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300);};
+ var cn=navigator.connection;/* video waits until the page has loaded; on Save-Data or 2G the poster stays */
+ if(!(cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')))){if(d.readyState==='complete')later();else window.addEventListener('load',later);}
  if(sb)sb.addEventListener('click',function(){v.muted=!v.muted;sb.setAttribute('aria-pressed',String(!v.muted));});
 }
 /* contact form: sends through the hidden Squarespace form block (emails Pooja) */
