@@ -10,6 +10,7 @@
 .pd-hyp{display:inline-flex;align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--text);font:400 12px/1.2 var(--sans)}
 .pd-hyp-note{font:300 15px/1.5 var(--sans);color:var(--muted);margin:0;max-width:640px}
 @media (max-width:640px){.pd-glance-t{border-radius:20px}}
+@media (max-width:640px){.pd-site .pd-fw,.pd-site figure.fig{flex:1 1 100%!important;max-width:100%!important;width:100%!important;align-self:stretch!important;box-sizing:border-box!important}}
 </style>
 <script>
 (function(){
@@ -23,7 +24,8 @@ margins:[["Problem","Buddy reads end in spoilers or waiting for the slowest read
 concur:[["Problem","Filing expenses means retyping receipts and finding policy problems days later."],["My role","Solo product designer on an unofficial redesign study."],["Key decision","Only ask a person to step in when the system isn’t sure."],["Outcome","Mobile capture and web approval designs, with targets set before testing, not results."]]
 };
 function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
-function run(){
+function fw(){if(!matchMedia("(max-width:640px)").matches)return;[].slice.call(document.querySelectorAll(".pd-site .f")).forEach(function(e){if(e.classList.contains("pd-fw"))return;var c=getComputedStyle(e);var r=parseFloat(c.borderTopLeftRadius)||0;var bg=c.backgroundColor!=="rgba(0, 0, 0, 0)"&&c.backgroundColor!=="transparent";if(bg&&r>=12&&r<500&&c.flexGrow==="0"&&/px$/.test(c.flexBasis)&&parseFloat(c.flexBasis)>=150)e.classList.add("pd-fw")})}
+function run(){fw();
 var slug=location.pathname.replace(/^\/+|\/+$/g,"");var d=G[slug];
 if(d&&!document.querySelector(".pd-glance")){
 var lbl=[].slice.call(document.querySelectorAll(".pd-site p")).filter(function(p){return /^\s*01 · in brief\s*$/i.test(p.textContent)})[0];
@@ -36,6 +38,6 @@ if(slug==="iksa"){[].slice.call(document.querySelectorAll(".pd-site p")).forEach
 if(slug==="iksa"){var pm=document.querySelector('img[alt="IKSA: Page map"]');var fg=pm&&pm.closest("figure");var c1=fg&&fg.previousElementSibling;if(c1&&/Questions/.test(c1.textContent)){var c2=c1.cloneNode(true);var tx=[].slice.call(c2.querySelectorAll("p,h2,h3,span")).filter(function(e){return !e.children.length});tx.forEach(function(e){var t=e.textContent.trim();if(t==="01")e.textContent="02";else if(t==="Questions")e.textContent="Page map";else if(/^Listed what a first-time buyer/.test(t))e.textContent="Gave each question one section. Six sections, one scroll."});fg.parentNode.replaceChild(c2,fg);}}
 if(slug==="iksa"&&!document.querySelector(".pd-ai-note")){var p=[].slice.call(document.querySelectorAll(".pd-site p")).filter(function(x){return /made the site.s video with Higgsfield AI instead\.\s*$/.test(x.textContent)})[0];if(p){var s=document.createElement("span");s.className="pd-ai-note";s.textContent=" The photos of IKSA in use are AI-generated too.";p.appendChild(s);}}
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();window.addEventListener("load",fw);window.addEventListener("resize",fw);
 })();
 </script>
