@@ -1,0 +1,27 @@
+<!-- Designed for focus (Accessibility page). Header Code Injection: inserts the section after "What's built in". -->
+<style>
+.pd-site .ax-focus-sec .ax-card{gap:14px}
+.pd-site .ax-proof{align-self:flex-start;background:var(--chip);color:var(--text);border-radius:16px;padding:8px 12px;font:400 12px/1.4 var(--sans);margin-top:auto}
+.pd-site .ax-proof b{font-weight:600}
+.pd-site .ax-next{background:var(--surface);border-radius:30px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.pd-site .ax-next p{font:300 16px/1.5 var(--sans);color:var(--text);margin:0;flex:1 1 320px}
+</style>
+<script>
+(function(){
+var H='<section class="sec ax-focus-sec" aria-labelledby="ax-focus"><div class="ax-sec" style="padding-top:0">'
++'<div class="ax-side"><p class="ax-lbl">Designed for focus</p></div><div class="ax-main">'
++'<h2 class="ax-h" id="ax-focus">Calm, predictable, easy to <em>come back to</em>.</h2>'
++'<p class="ax-lede">Accessibility isn’t only screen readers and contrast. Many people, including people with ADHD and autism, need screens that are calm, predictable and easy to come back to. These are the rules I design by.</p>'
++'<ul class="ax-grid ax-bento">';
+var C=[["One job per screen","Each screen asks for one thing, so nobody has to hold a plan in their head.","The IKSA waiting list asks for an email address and nothing else."],
+["Plain words","Short sentences, no jargon, and buttons that say what will happen.","On Butter &amp; Bloom, a written VEGAN tag beat an icon."],
+["Predictable layouts","Menus, buttons and headings stay in the same place and keep the same names on every page.",""],
+["No time pressure","No countdowns, timeouts or auto-advancing slides, and progress is saved so people can leave and come back.",""],
+["Calm by default","Gentle motion, a reduce-motion setting that is respected, and no sound unless someone asks for it.","This site has both."],
+["No surprises","Every action confirms what happened, and every error says how to fix it.",""]];
+C.forEach(function(c,i){H+='<li class="ax-card"><div class="ax-txt"><p class="n">0'+(i+1)+'</p><h3>'+c[0]+'</h3><p class="d">'+c[1]+'</p></div>'+(c[2]?'<p class="ax-proof"><b>Proof:</b> '+c[2]+'</p>':'')+'</li>'});
+H+='</ul><div class="ax-next"><span class="ax-tag">What’s next</span><p>I haven’t yet tested my work with neurodivergent users. On my next project, I’ll recruit testers with ADHD and autism from the start.</p></div></div></div></section>';
+function go(){var b=document.querySelector('.pd-site[data-page="accessibility"] section[aria-labelledby="ax-built"]');if(!b||document.getElementById("ax-focus"))return;b.insertAdjacentHTML("afterend",H)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+</script>
