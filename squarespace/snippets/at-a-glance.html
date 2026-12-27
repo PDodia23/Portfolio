@@ -10,7 +10,10 @@
 .pd-hyp{display:inline-flex;align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--text);font:400 12px/1.2 var(--sans)}
 .pd-hyp-note{font:300 15px/1.5 var(--sans);color:var(--muted);margin:0;max-width:640px}
 @media (max-width:640px){.pd-glance-t{border-radius:20px}}
-@media (max-width:640px){.pd-site .pd-fw,.pd-site figure.fig{flex:1 1 100%!important;max-width:100%!important;width:100%!important;align-self:stretch!important;box-sizing:border-box!important}}
+@media (max-width:640px){.pd-site .pd-fw{flex:1 1 100%!important;max-width:100%!important;width:100%!important;align-self:stretch!important;box-sizing:border-box!important}}
+@media (max-width:640px){.pd-site figure.fig:has(img[src*="notes-04"]){aspect-ratio:695/420!important;background:#c6daf8!important;display:flex!important;align-items:center!important}.pd-site figure.fig img[src*="notes-04"]{height:auto!important;aspect-ratio:1430/520!important;object-fit:contain!important;border-radius:2.1%/5.8%!important}}
+.pd-books2 .pd-book{flex:0 1 420px!important}
+@media (max-width:640px){.pd-books2 .pd-book{flex-direction:column!important;align-items:flex-start!important;padding:16px 16px 20px!important;flex:1 1 100%!important}.pd-books2 .pd-book figure.fig{flex:none!important;width:150px!important;max-width:150px!important}}
 </style>
 <script>
 (function(){
@@ -25,7 +28,8 @@ concur:[["Problem","Filing expenses means retyping receipts and finding policy p
 };
 function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function fw(){if(!matchMedia("(max-width:640px)").matches)return;[].slice.call(document.querySelectorAll(".pd-site .f")).forEach(function(e){if(e.classList.contains("pd-fw"))return;var c=getComputedStyle(e);var r=parseFloat(c.borderTopLeftRadius)||0;var bg=c.backgroundColor!=="rgba(0, 0, 0, 0)"&&c.backgroundColor!=="transparent";if(bg&&r>=12&&r<500&&c.flexGrow==="0"&&/px$/.test(c.flexBasis)&&parseFloat(c.flexBasis)>=150)e.classList.add("pd-fw")})}
-function run(){fw();
+function books(){var w=document.querySelector(".pd-books2");if(!w||w.getAttribute("data-one"))return;var c=w.querySelector(".pd-book");if(!c)return;[].slice.call(w.querySelectorAll(".pd-book")).slice(1).forEach(function(e){e.remove()});var im=c.querySelector("img");im.src="https://raw.githubusercontent.com/PDodia23/Portfolio/922494f4237c95e842de1e52e30cb17e0fb48f65/images/book3-en.webp";im.removeAttribute("srcset");im.alt="Felt cover: Endless Night";var t=c.querySelectorAll("p.t");if(t[1])t[1].textContent="Endless Night";if(t[2])t[2].textContent="Agatha Christie";w.setAttribute("data-one","1")}
+function run(){books();fw();
 var slug=location.pathname.replace(/^\/+|\/+$/g,"");var d=G[slug];
 if(d&&!document.querySelector(".pd-glance")){
 var lbl=[].slice.call(document.querySelectorAll(".pd-site p")).filter(function(p){return /^\s*01 · in brief\s*$/i.test(p.textContent)})[0];
