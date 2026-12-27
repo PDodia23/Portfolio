@@ -29,7 +29,22 @@ concur:[["Problem","Filing expenses means retyping receipts and finding policy p
 function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function fw(){if(!matchMedia("(max-width:640px)").matches)return;[].slice.call(document.querySelectorAll(".pd-site .f")).forEach(function(e){if(e.classList.contains("pd-fw"))return;var c=getComputedStyle(e);var r=parseFloat(c.borderTopLeftRadius)||0;var bg=c.backgroundColor!=="rgba(0, 0, 0, 0)"&&c.backgroundColor!=="transparent";if(bg&&r>=12&&r<500&&c.flexGrow==="0"&&/px$/.test(c.flexBasis)&&parseFloat(c.flexBasis)>=150)e.classList.add("pd-fw")})}
 function books(){var w=document.querySelector(".pd-books2");if(!w||w.getAttribute("data-one"))return;var c=w.querySelector(".pd-book");if(!c)return;[].slice.call(w.querySelectorAll(".pd-book")).slice(1).forEach(function(e){e.remove()});var im=c.querySelector("img");im.src="https://raw.githubusercontent.com/PDodia23/Portfolio/922494f4237c95e842de1e52e30cb17e0fb48f65/images/book3-en.webp";im.removeAttribute("srcset");im.alt="Felt cover: Endless Night";var t=c.querySelectorAll("p.t");if(t[1])t[1].textContent="Endless Night";if(t[2])t[2].textContent="Agatha Christie";w.setAttribute("data-one","1")}
-function run(){books();fw();
+function txfix(){var pg=location.pathname.replace(/\/$/,"")||"/";var R=[
+["/","currently Remarkably Bright Creatures by Shelby Van Pelt","currently Endless Night by Agatha Christie"],
+["*","including the white redesign live since","including the light redesign live since"],
+["/about","its design system, and I designed both versions of the site.","its design system."],
+["/iksa","08 · UX writing","07 · UX writing"],["/iksa","09 · Details","08 · Details"],["/iksa","10 · Options I rejected","09 · Options I rejected"],["/iksa","11 · Reflection","10 · Reflection"],
+["/iksa","with an email waitlist","with an email waiting list"],
+["/dew","Four issues didn","Three issues didn"],["/dew","Every variant built from nine components.","Every variant built from a small set of components."],
+["/margins","settles into place with a soft settle animation","settles softly into place"],["/margins","Dynamic Type","Larger text"],
+["*","Margins: buddy reads, minus the spoilers","Margins: spoiler-free reading with friends"],
+["/accessibility","Last checked: November 2026","Last checked: December 2026"]];
+var W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=W.nextNode())L.push(n);
+L.forEach(function(t){R.forEach(function(r){if((r[0]==="*"||r[0]===pg)&&t.nodeValue.indexOf(r[1])>-1)t.nodeValue=t.nodeValue.split(r[1]).join(r[2])})});
+[].slice.call(document.querySelectorAll("h1")).forEach(function(h){if(h.closest(".pd-site main,#main")||h.textContent.trim()!=="Get in touch")return;var c=getComputedStyle(h),h2=document.createElement("h2");["className","id"].forEach(function(k){if(h[k])h2[k]=h[k]});h2.innerHTML=h.innerHTML;h2.setAttribute("style",(h.getAttribute("style")||"")+";font-family:"+c.fontFamily+";font-size:"+c.fontSize+";font-weight:"+c.fontWeight+";line-height:"+c.lineHeight+";letter-spacing:"+c.letterSpacing+";text-transform:"+c.textTransform+";color:"+c.color+";margin-top:"+c.marginTop+";margin-bottom:"+c.marginBottom+";text-align:"+c.textAlign);h.replaceWith(h2)});
+var AL={"about-01":"Illustration of Pooja hiking in the Swiss Alps, with the Matterhorn behind her","about-03":"Illustration of Pooja reading in an armchair with a cup of tea","about-04":"Illustration of Pooja playing with her cats, Billy and Skipper","about-05":"Illustration of Pooja working out with dumbbells","about-06":"Illustration of Pooja eating pasta at a candlelit restaurant"};[].slice.call(document.querySelectorAll('.pd-site img[alt="About visual"]')).forEach(function(i){var m=(i.getAttribute("src")||"").match(/about-0\d/);if(m&&AL[m[0]])i.alt=AL[m[0]]});
+var h1=document.querySelector(".pd-site h1");if(h1&&pg==="/how-i-work")[].slice.call(h1.querySelectorAll("*")).forEach(function(e){var t=e.textContent.trim();if(/^\d+\s*×\s*\d+$/.test(t)||t==="Pooja")e.setAttribute("aria-hidden","true")})}
+function run(){txfix();books();fw();
 var slug=location.pathname.replace(/^\/+|\/+$/g,"");var d=G[slug];
 if(d&&!document.querySelector(".pd-glance")){
 var lbl=[].slice.call(document.querySelectorAll(".pd-site p")).filter(function(p){return /^\s*01 · in brief\s*$/i.test(p.textContent)})[0];
